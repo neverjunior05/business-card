@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Open Graph Meta Tags for social sharing -->
+    <meta property="og:title" content="Alex Morgan | Digital Business Card">
+    <meta property="og:description" content="Senior Full-Stack Developer & UI/UX Designer. Let's connect and build something amazing together.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexmorgan.dev">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Morgan | Digital Business Card">
+    <meta name="twitter:description" content="Senior Full-Stack Developer & UI/UX Designer.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face">
+    
+    <!-- Page Title -->
+    <title>Alex Morgan | Digital Business Card</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+    
+    <!-- Google Fonts - Inter for clean, professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light theme">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Card Wrapper -->
+        <div class="card-wrapper">
+            <!-- Card - Click to flip -->
+            <div id="card" class="card">
+                <!-- Front Side -->
+                <div class="card-face card-front">
+                    <div class="profile-section">
+                        <div class="profile-photo-wrapper">
+                            <img 
+                                id="profilePhoto" 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" 
+                                alt="Alex Morgan - Profile Photo"
+                                class="profile-photo"
+                            >
+                            <div class="status-indicator"></div>
+                        </div>
+                        <h1 id="fullName" class="name">Alex Morgan</h1>
+                        <p id="jobTitle" class="title">Senior Full-Stack Developer</p>
+                        <p id="tagline" class="tagline">Building digital experiences that matter</p>
+                    </div>
+                    
+                    <div class="flip-hint">
+                        <span class="flip-icon">↻</span>
+                        <span>Tap to flip</span>
+                    </div>
+                </div>
+
+                <!-- Back Side -->
+                <div class="card-face card-back">
+                    <div class="back-content">
+                        <div class="contact-section">
+                            <h2 class="section-title">Get in Touch</h2>
+                            
+                            <div class="contact-items">
+                                <a id="phoneLink" href="tel:+15551234567" class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="contact-details">
+                                        <span class="contact-label">Phone</span>
+                                        <span id="phoneNumber" class="contact-value">+1 (555) 123-4567</span>
+                                    </div>
+                                </a>
+
+                                <a id="emailLink" href="mailto:alex@example.com" class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="contact-details">
+                                        <span class="contact-label">Email</span>
+                                        <span id="emailAddress" class="contact-value">alex@example.com</span>
+                                    </div>
+                                </a>
+
+                                <a id="locationLink" href="https://maps.google.com/?q=San+Francisco+CA" target="_blank" rel="noopener noreferrer" class="contact-item">
+                                    <div class="contact-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </div>
+                                    <div class="contact-details">
+                                        <span class="contact-label">Location</span>
+                                        <span id="locationText" class="contact-value">San Francisco, CA</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="social-section">
+                            <div id="socialLinks" class="social-icons">
+                                <!-- Social links will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="qr-section">
+                            <div id="qrcode" class="qr-code"></div>
+                            <p class="qr-label">Scan to connect</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="saveContact" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Save Contact
+            </button>
+            <button id="copyLink" class="btn btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                Copy Link
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Alex Morgan. Crafted with care.</p>
+        </footer>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMessage">Link copied to clipboard!</span>
+    </div>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
